@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunny Meadows Golf</title>
+<!-- Three.js r160 from a pinned CDN URL. To self-host, see README ("Vendoring Three.js") and change this URL to ./vendor/three.module.min.js -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<style>
+:root{--cream:#fff8e7;--sun:#f2b632;--red:#e0402f;--leaf:#5b8c3a;--ink:#3a2e1f}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;font:15px/1.35 system-ui,sans-serif;color:var(--ink);background:#bfe3f2;user-select:none}
+#c{position:fixed;inset:0}
+.pn{background:#fff8e7e0;border-radius:12px;padding:8px 12px;box-shadow:0 2px 8px #0003}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}body.play #hud{display:block}#hud>*{position:absolute}
+#top{left:10px;top:10px}#lie{left:10px;top:62px;max-width:270px}
+#clubs{left:10px;top:122px;font-size:13px}#clubs div{padding:1px 6px;border-radius:6px}#clubs .sel{background:var(--sun);font-weight:700}
+#wind{left:10px;bottom:10px;display:flex;gap:8px;align-items:center}#arr{display:inline-block;font-size:26px;transition:transform .2s}
+#mmw{right:10px;top:10px;pointer-events:auto;font-size:11px;max-width:190px}#mmw canvas{display:block;border-radius:8px;margin-bottom:4px}#mmw.min canvas,#mmw.min #leg{display:none}
+#mmw button{float:right;border:0;background:none;cursor:pointer;font-weight:700}
+#meterw{left:50%;bottom:16px;transform:translateX(-50%);width:min(420px,90vw);text-align:center}
+#meter{position:relative;height:22px;border-radius:11px;background:#3a2e1f55;overflow:hidden;border:2px solid #fff}
+#fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#9bd35a,#f2b632)}
+#red{position:absolute;top:0;bottom:0;right:0;width:10%;background:#e0402f99}
+#full{position:absolute;top:0;bottom:0;left:90%;width:3px;background:#fff}#flat{position:absolute;top:0;bottom:0;width:4px;background:#2b6cff;display:none}
+#mlab{font-size:12px;margin-top:3px;text-shadow:0 1px 2px #fff}
+#msg{left:50%;top:14px;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .4s;max-width:min(520px,60vw)}
+#camb{right:10px;bottom:10px;pointer-events:auto;cursor:pointer;border:0;font:inherit}
+.scr{position:fixed;inset:0;display:none;place-items:center;background:#2a3d1fb8;overflow:auto}.scr.on{display:grid}
+.box{background:var(--cream);border-radius:18px;padding:22px 28px;max-width:640px;margin:12px;box-shadow:0 8px 30px #0006}
+.box h1{margin:0 0 4px}.box ul{margin:6px 0 12px;padding-left:20px;font-size:13px}
+button.b{background:var(--sun);border:0;border-radius:10px;padding:8px 16px;margin:3px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+button.b.on,button.b:hover{background:var(--leaf);color:#fff}
+table{border-collapse:collapse;width:100%}td,th{padding:4px 10px;text-align:center;border-bottom:1px solid #0002}
+@media(max-width:700px){#clubs,#mlab{display:none}body{font-size:13px}}
+</style></head><body>
+<div id="c"></div>
+<div id="hud">
+  <div id="top" class="pn"></div><div id="lie" class="pn"></div><div id="clubs" class="pn"></div>
+  <div id="wind" class="pn"><span id="arr">&uarr;</span><span id="wv"></span></div>
+  <div id="mmw" class="pn"><button id="mmb" title="Collapse minimap (M)">&ndash;</button><b>Hole map</b><canvas id="mm"></canvas>
+    <div id="leg">&#9650; you &middot; &#9679; ball &middot; &#9873; pin &middot; &#9632; tee<br>North-up (never rotates).<br>Other players: multiplayer only &mdash; not in this build.</div></div>
+  <div id="meterw"><div id="meter"><div id="fill"></div><div id="red"></div><div id="full"></div><div id="flat"></div></div><div id="mlab"></div></div>
+  <div id="msg" class="pn"></div>
+  <button id="camb" class="pn">View: Third person [C]</button>
+</div>
+
+<div id="title" class="scr on"><div class="box">
+  <h1>&#9971; Sunny Meadows</h1><div>Chill 3-hole golf prototype (Stage 1). Desktop keyboard + mouse only.</div>
+  <p><b>Difficulty</b> <span id="dbtns"></span><br><small id="ddesc"></small></p>
+  <button class="b" id="play">Tee off</button>
+  <ul>
+    <li><b>Walk</b> WASD (Shift = run) &middot; <b>look</b> hold right mouse &middot; <b>C</b> first/third person &middot; <b>R</b> return to ball &middot; <b>M</b> minimap &middot; <b>Esc</b> pause</li>
+    <li><b>Aim</b> Q/E or &larr;/&rarr; (F = face the pin) &middot; <b>Club</b> &uarr;/&darr; or mouse wheel (distances shown in the list)</li>
+    <li><b>Shot</b> stand near the ball, click or Space to start the meter, click again to set power. White line = full club distance. <b>Red zone</b> (last 10%): up to +20% distance but up to &plusmn;9&deg; wild.</li>
+    <li><b>Lies</b> Rough &minus;15% power; bunker &minus;30% (sand wedge &minus;12%); both less accurate. <b>Water</b> +1 stroke, drop near where it entered. <b>Out of bounds</b> (white line) +1 stroke, replay.</li>
+    <li><b>Putting</b> on the green you get the putter, a close camera and a slow meter. Yellow dots show the break for the power marked in blue (flat-ground power; add some uphill).</li>
+  </ul></div></div>
+
+<div id="pause" class="scr"><div class="box"><h1>Paused</h1>
+  <button class="b" id="resume">Resume</button><button class="b" id="restart">Restart hole</button><button class="b" id="quit">Quit to title</button>
+  <p>Look/aim sensitivity <input id="sens" type="range" min=".3" max="2" step=".1" value="1"><br>
+  Graphics <select id="gfx"><option value="1">Low (sharper = slower)</option><option value="2" selected>High</option></select></p></div></div>
+
+<div id="res" class="scr"><div class="box"><h1>Scorecard</h1><div id="card"></div><button class="b" id="again">Back to title</button></div></div>
+<script type="module" src="game.js"></script>
+</body></html>
