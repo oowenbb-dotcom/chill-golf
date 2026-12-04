@@ -1,16 +1,16 @@
 # Chill Golf — Three-Course Tour
 
-A chill, low-poly 3D golf game for desktop browsers. The nine-hole tour now takes you through three distinct course loops: Sunny Meadows, Canyon Dunes and Pine Hollow.
+A chill, low-poly 3D golf game for desktop browsers. Play an 18-hole tour across Sunny Meadows, Canyon Dunes and Pine Hollow. The shot timing, controls and physics remain the same.
 
 **Engine:** [Three.js](https://threejs.org) r160 (WebGL, MIT). This is a small, static game with no build step; GitHub Pages can serve it as-is. Art is generated in code from low-poly shapes and painted terrain.
 
 ## What's in this build
-- **Three themed courses and nine playable holes**: parkland fairways, sandy canyon carries and twisting pine-lined holes, with tees, greens, flags, cups, bunkers, water and out-of-bounds.
+- **Three themed courses and 18 holes**: six holes each at parkland Sunny Meadows, sandy Canyon Dunes and winding Pine Hollow.
 - Animated golfer, free-roam walking (WASD, Shift to run), first/third-person camera switch (C), and per-hole scoring.
 - Clubs: Driver, 3 Wood, 5/7/9 Iron, Pitching Wedge, Sand Wedge, Putter.
 - Two-click power meter, wind, rolling terrain, lies, hazards, putting line and a north-up minimap.
 - Scorecard/results screen, pause menu, difficulty, sensitivity and graphics settings.
-- Refreshed responsive menus and HUD with softened glass panels, clearer hierarchy and mobile-friendly layout.
+- Refreshed responsive menus and HUD with softened glass panels, clearer hierarchy and a mobile-friendly layout.
 
 ## Controls
 WASD walk · hold right mouse to look · C camera · Q/E or ←/→ aim · F face pin · ↑/↓ or wheel club · click/Space start meter, again to set power · R return to ball · M minimap · Esc pause.

@@ -3,7 +3,7 @@
 // Units: metres, seconds. +x east, -z "north/forward". yaw 0 = aiming -z, yaw grows clockwise from above.
 export const G = 9.81, K_DRAG = .0014, YD = 1.0936, CUP = .13, VPUTT = 6.4;
 
-// Three themed 3-hole loops, played as one 9-hole tour. sand = [x,z,radius], water = [x,z,radiusX,radiusZ]
+// Three themed 6-hole courses, played as one 18-hole tour. sand = [x,z,radius], water = [x,z,radiusX,radiusZ]
 export const HOLES = [
   // Sunny Meadows — wide, welcoming parkland
   { course: 'Sunny Meadows', par: 4, tee: [0, 0], pin: [15, -300], path: [[0, 0], [0, -150], [15, -300]], fw: 38, gr: 16,
@@ -26,6 +26,27 @@ export const HOLES = [
     sand: [[181, -166, 8], [229, -202, 7]], water: [[268, -142, 13, 20]] },
   { course: 'Pine Hollow', par: 3, tee: [445, -28], pin: [430, -185], path: [[445, -28], [430, -105], [430, -185]], fw: 29, gr: 15,
     sand: [[407, -181, 8], [452, -193, 7]], water: [[463, -130, 12, 17]] },
+  // Sunny Meadows back nine — longer carries and a new pair of ponds
+  { course: 'Sunny Meadows', par: 4, tee: [35, 18], pin: [52, -235], path: [[35, 18], [15, -95], [52, -235]], fw: 34, gr: 16,
+    sand: [[-7, -175, 9], [70, -218, 8]], water: [[-25, -112, 15, 20]] },
+  { course: 'Sunny Meadows', par: 3, tee: [210, 18], pin: [185, -125], path: [[210, 18], [195, -55], [185, -125]], fw: 31, gr: 15,
+    sand: [[164, -128, 8], [207, -139, 7]], water: [[220, -90, 13, 18]] },
+  { course: 'Sunny Meadows', par: 5, tee: [405, 18], pin: [360, -405], path: [[405, 18], [430, -130], [380, -270], [360, -405]], fw: 38, gr: 17,
+    sand: [[448, -205, 10], [345, -320, 9], [381, -415, 8]], water: [[405, -235, 16, 24]] },
+  // Canyon Dunes back nine — forced carries and angled approaches
+  { course: 'Canyon Dunes', par: 4, tee: [70, -8], pin: [45, -270], path: [[70, -8], [82, -125], [45, -270]], fw: 32, gr: 16,
+    sand: [[98, -188, 9], [25, -256, 8]], water: [[35, -106, 15, 22]] },
+  { course: 'Canyon Dunes', par: 5, tee: [230, -8], pin: [260, -420], path: [[230, -8], [250, -145], [225, -285], [260, -420]], fw: 36, gr: 17,
+    sand: [[275, -198, 10], [202, -330, 9], [280, -428, 8]], water: [[200, -230, 15, 23]] },
+  { course: 'Canyon Dunes', par: 3, tee: [410, -8], pin: [425, -165], path: [[410, -8], [418, -90], [425, -165]], fw: 29, gr: 15,
+    sand: [[401, -175, 8], [449, -158, 7]], water: [[390, -112, 13, 19]] },
+  // Pine Hollow back nine — winding woodland holes
+  { course: 'Pine Hollow', par: 4, tee: [10, -18], pin: [95, -300], path: [[10, -18], [-5, -128], [52, -210], [95, -300]], fw: 32, gr: 16,
+    sand: [[23, -246, 8], [112, -286, 9]], water: [[-18, -181, 13, 21]] },
+  { course: 'Pine Hollow', par: 3, tee: [220, -18], pin: [180, -160], path: [[220, -18], [198, -83], [180, -160]], fw: 29, gr: 15,
+    sand: [[157, -158, 8], [201, -174, 7]], water: [[227, -120, 12, 18]] },
+  { course: 'Pine Hollow', par: 5, tee: [420, -18], pin: [385, -375], path: [[420, -18], [395, -140], [440, -245], [385, -375]], fw: 35, gr: 17,
+    sand: [[416, -196, 9], [365, -300, 10], [403, -385, 8]], water: [[450, -320, 13, 22]] },
 ];
 const TILT = [[.022, -.012], [-.018, .02], [.015, .025]]; // gentle green slopes (rise per metre)
 
