@@ -4,6 +4,7 @@ import { HOLES } from './physics.js';
 
 const originalAdd = THREE.Scene.prototype.add;
 THREE.Scene.prototype.add = function (...objects) {
+  if (this.isScene) globalThis.__golfScene = this;
   for (const object of objects) {
     if (!object?.isGroup) continue;
     if (object.children?.some(child => child.geometry?.type === 'ConeGeometry')) {
@@ -39,7 +40,10 @@ THREE.Scene.prototype.add = function (...objects) {
 
 // Correct incomplete fairway endpoints before game.js paints the course or places the flag.
 await import('./course-layout.js');
+// Tune distinct lies before the game begins using the shared physics constants.
+await import('./physics-tuning.js');
 await import('./enhancements.js');
 await import('./party-join.js');
+await import('./world-upgrade.js');
 // Prune legacy trees that overlap any fairway or green after the scene has been built.
 await import('./course-clearance.js');
