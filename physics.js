@@ -3,14 +3,29 @@
 // Units: metres, seconds. +x east, -z "north/forward". yaw 0 = aiming -z, yaw grows clockwise from above.
 export const G = 9.81, K_DRAG = .0014, YD = 1.0936, CUP = .13, VPUTT = 6.4;
 
-// ---- Course "Sunny Meadows": 3 holes. sand = [x,z,radius], water = [x,z,radiusX,radiusZ]
+// Three themed 3-hole loops, played as one 9-hole tour. sand = [x,z,radius], water = [x,z,radiusX,radiusZ]
 export const HOLES = [
-  { par: 4, tee: [0, 0], pin: [15, -300], path: [[0, 0], [0, -150], [15, -300]], fw: 38, gr: 16,
+  // Sunny Meadows — wide, welcoming parkland
+  { course: 'Sunny Meadows', par: 4, tee: [0, 0], pin: [15, -300], path: [[0, 0], [0, -150], [15, -300]], fw: 38, gr: 16,
     sand: [[-22, -190, 9], [24, -238, 8], [2, -292, 7]], water: [[36, -125, 13, 20]] },
-  { par: 3, tee: [200, 0], pin: [200, -150], path: [[200, 0], [200, -100]], fw: 30, gr: 15,
+  { course: 'Sunny Meadows', par: 3, tee: [200, 0], pin: [200, -150], path: [[200, 0], [200, -100]], fw: 30, gr: 15,
     sand: [[182, -148, 7], [219, -155, 7]], water: [[200, -122, 30, 11]] },
-  { par: 5, tee: [400, 0], pin: [370, -430], path: [[400, 0], [400, -200], [370, -330], [370, -430]], fw: 40, gr: 17,
+  { course: 'Sunny Meadows', par: 5, tee: [400, 0], pin: [370, -430], path: [[400, 0], [400, -200], [370, -330], [370, -430]], fw: 40, gr: 17,
     sand: [[372, -190, 10], [400, -300, 9], [352, -418, 7], [388, -425, 7]], water: [[430, -260, 16, 26], [395, -380, 12, 10]] },
+  // Canyon Dunes — tighter lines, sandy waste and water to carry
+  { course: 'Canyon Dunes', par: 3, tee: [55, 22], pin: [68, -138], path: [[55, 22], [45, -55], [68, -138]], fw: 30, gr: 15,
+    sand: [[34, -112, 9], [88, -145, 8]], water: [[91, -88, 14, 20]] },
+  { course: 'Canyon Dunes', par: 4, tee: [225, 22], pin: [245, -255], path: [[225, 22], [220, -110], [245, -255]], fw: 34, gr: 16,
+    sand: [[195, -170, 10], [272, -225, 9], [232, -278, 7]], water: [[278, -124, 15, 23]] },
+  { course: 'Canyon Dunes', par: 5, tee: [425, 22], pin: [390, -425], path: [[425, 22], [410, -165], [390, -300], [390, -425]], fw: 36, gr: 17,
+    sand: [[447, -205, 11], [365, -327, 9], [416, -410, 8]], water: [[366, -255, 17, 26]] },
+  // Pine Hollow — rolling doglegs and guarded greens
+  { course: 'Pine Hollow', par: 5, tee: [18, -28], pin: [70, -375], path: [[18, -28], [5, -160], [75, -260], [70, -375]], fw: 34, gr: 17,
+    sand: [[-5, -245, 9], [96, -350, 10]], water: [[28, -310, 13, 24]] },
+  { course: 'Pine Hollow', par: 4, tee: [245, -28], pin: [205, -190], path: [[245, -28], [220, -105], [205, -190]], fw: 32, gr: 15,
+    sand: [[181, -166, 8], [229, -202, 7]], water: [[268, -142, 13, 20]] },
+  { course: 'Pine Hollow', par: 3, tee: [445, -28], pin: [430, -185], path: [[445, -28], [430, -105], [430, -185]], fw: 29, gr: 15,
+    sand: [[407, -181, 8], [452, -193, 7]], water: [[463, -130, 12, 17]] },
 ];
 const TILT = [[.022, -.012], [-.018, .02], [.015, .025]]; // gentle green slopes (rise per metre)
 
@@ -29,7 +44,7 @@ export function pathDist(p, x, z) { // distance from a point to a polyline
 HOLES.forEach((H, i) => {
   const xs = [...H.path.map(p => p[0]), H.pin[0]], zs = [...H.path.map(p => p[1]), H.pin[1]], m = H.fw / 2 + 50;
   H.b = { x0: Math.min(...xs) - m, x1: Math.max(...xs) + m, z0: Math.min(...zs) - 35, z1: Math.max(...zs) + 30 }; // playable area
-  H.tl = TILT[i]; H.gy = base(...H.pin); H.ty = base(...H.tee);
+  H.tl = TILT[i % TILT.length]; H.gy = base(...H.pin); H.ty = base(...H.tee);
 });
 export function height(x, z) {
   let h = base(x, z);
@@ -62,7 +77,7 @@ export function lie(x, z, hi) {
 }
 
 // ---- Clubs. yd = total distance (carry + roll) at full power on a calm, flat fairway; ang = launch angle (deg);
-// spin = backspin (0..1, more = stops quicker); dp = dispersion (deg, 1 sigma); v = launch speed (calibrated below).
+// spin = backspin (0..1, more = stops quicker), dp = dispersion (deg, 1 sigma); v = launch speed (calibrated below).
 export const CLUBS = [
   { n: 'Driver', yd: 250, ang: 12, spin: .15, dp: 3 },
   { n: '3 Wood', yd: 225, ang: 14, spin: .22, dp: 2.6 },
